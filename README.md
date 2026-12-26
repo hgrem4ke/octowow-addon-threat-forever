@@ -1,44 +1,23 @@
 <!-- export-addons-octowow -->
-# TWThreat — OctoWoW Forever
+# Forever Threat — OctoWoW Forever (private backup)
 
-Turtle WoW's threat meter, rewritten for the modern client of OctoWoW Forever.
+Unmodified copy of **Forever Threat 1.24** as installed on my OctoWoW Forever client (interface 16001).
 
-Target client: OctoWoW Forever (interface 16001).
+**This addon is not mine.** It is published by its author on
+[CurseForge](https://www.curseforge.com/wow/addons/forever-threat) under **All Rights Reserved**.
+This repository is a private personal backup and must not be made public or redistributed without the author's permission.
+
+It replaces the TWThreat port previously kept here (still available in the git history).
 
 ## How it works
-
-The server computes threat; the addon only asks for it and displays the answer.
-
-1. While you are in a party or raid and target an **elite or boss in combat**, it sends the addon message `TWT_UDTSv4` (`TWT_UDTSv4_TM` in tank mode) to the group.
-2. The server replies to you only, with each player's name, threat, percentage and tank/melee flags (prefix `TWT`). Long replies arrive in pieces and are joined.
-3. The bars show name, TPS (threat per second), threat and percentage of the maximum.
-
-It speaks the same protocol as TWThreat 1.3, so it works alongside players using the 1.12 version. No data is sent for normal enemies, when solo, or in GM mode.
-
-### Display
-- A **Pull Aggro at** bar: 110 % of the tank's threat in melee, 130 % at range.
-- Your own row is always shown; a tank icon marks who has aggro.
-- Warning sound and full-screen glow above configurable thresholds (off in tank mode).
-- Threat percentage on the default target frame.
-- **Tank mode**: the targets you are tanking and who is next.
-- Show in combat, hide out of combat, scale, bar count and height, columns, lock and resize.
+- One window of bars, one per group member, sorted by threat on the mob you target, styled like the built-in damage meter.
+- Reads the game's `UnitDetailedThreatSituation`. It sends nothing to other players or to the server,
+  so it is not affected by the addon message lockdown during boss fights.
+- When the client hides threat numbers in combat, bars and percentages still display but rows stay in roster order.
+- Options: lock, show only in combat / group / instance, pets, class colours, aggro warning and sound, sizes, minimap button.
 
 ## Commands
+`/threat` or `/fthreat` to show or hide, then `test`, `lock`, `reset`, `minimap`, `options`, `group`, `instance`, `class`, `me`, `hints`, `dock`.
 
-`/twt` (or `/twtshow`) followed by `show`, `hide`, `toggle`, `tankmode`, `settings`, `who` (who else runs it) or `test` (preview bars).
-
-## Installation
-
-1. On GitHub, use **Code → Download ZIP** and unzip it.
-2. Copy `twthreat` into `_forever_\Interface\AddOns` inside your game folder.
-3. Restart the game completely (a `/reload` is not enough for new files).
-
-## Credits
-
-Original TWThreat by Xerron/Er, [MarcelineVQ fork](https://github.com/MarcelineVQ/TWThreat). OctoWoW Forever port, version 1.3.0-forever2.
-
-## Licence
-
-No licence file ships with the addon.
-
-See [CHANGELOG.md](CHANGELOG.md) for the history of this repository.
+## Install
+Copy the `ForeverThreat` folder into `Interface\AddOns`. Disable TWThreat to avoid running two threat meters.
