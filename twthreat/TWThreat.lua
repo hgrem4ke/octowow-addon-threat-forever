@@ -6,7 +6,7 @@
 --             Replies over 255 bytes arrive as pieces ("\1" + part ... "\2" + last part), joined here.
 --   peers:    "TWT" TWT_WHO / TWT_ME:<version> / TWTVersion:<version> (compatible with 1.12 TWThreat users).
 local ADDON = ...
-local VERSION = "1.3.0-forever2"
+local VERSION = "1.3.0-forever3"
 local PREFIX, UDTS = "TWT", "TWT_UDTSv4"
 local AGGRO = "-Pull Aggro at-"
 
@@ -28,12 +28,16 @@ local function Send(prefix, text)
     local ch = Channel()
     if ch then C_ChatInfo.SendAddonMessage(prefix, text, ch) end
 end
+-- The client hides some values in combat: they can be displayed but not compared.
+local function Secret(v) return issecretvalue and issecretvalue(v) end
+
 local function ClassColor(name)
     local unit = name == UnitName("player") and "player" or nil
     if not unit then
         for i = 1, GetNumGroupMembers() do
             local u = IsInRaid() and ("raid" .. i) or (i < GetNumGroupMembers() and ("party" .. i) or "player")
-            if UnitName(u) == name then unit = u; break end
+            local n = UnitName(u)
+            if not Secret(n) and n == name then unit = u; break end
         end
     end
     local _, class = unit and UnitClass(unit)
@@ -200,7 +204,11 @@ local function Clear()
     if glow then glow:Hide() end
 end
 
-local function Title(text) if main then main.title:SetText(text ~= "" and text or "TW Threatmeter") end end
+local function Title(text)
+    if not main then return end
+    if not Secret(text) and (text == nil or text == "") then text = "TW Threatmeter" end
+    main.title:SetText(text)
+end
 
 local function BuildTargetIndicator()
     if not TargetFrame or targetText then return end
@@ -320,7 +328,9 @@ end
 local function Interesting()
     if not Channel() or not UnitExists("target") or UnitIsDead("target") or UnitIsPlayer("target") then return false end
     local c = UnitClassification("target")
-    return (c == "elite" or c == "worldboss" or c == "rareelite") and UnitAffectingCombat("target")
+    if not Secret(c) and c ~= "elite" and c ~= "worldboss" and c ~= "rareelite" then return false end
+    local fighting = UnitAffectingCombat("target")
+    return Secret(fighting) or fighting
 end
 
 local elapsed = 0
@@ -335,7 +345,7 @@ end)
 
 local function TargetChanged()
     Clear()
-    if Interesting() then Title(UnitName("target") or "") else Title("") end
+    if Interesting() then Title(UnitName("target")) else Title("") end
 end
 
 -------------------------------------------------------------------------------- events
@@ -356,6 +366,7 @@ ev:SetScript("OnEvent", function(_, event, a1, a2, a3, a4)
         C_ChatInfo.RegisterAddonMessagePrefix(PREFIX)
         Build()
     elseif not cfg then return
+    elseif event == "CHAT_MSG_ADDON" and (Secret(a1) or Secret(a2)) then return
     elseif event == "CHAT_MSG_ADDON" and a1 == PREFIX then
         if a2:find("TWTv4=", 1, true) or a2:byte(1) == 1 or a2:byte(1) == 2 then OnPacket(a2)
         elseif a2 == "TWT_WHO" then Send(PREFIX, "TWT_ME:" .. VERSION)

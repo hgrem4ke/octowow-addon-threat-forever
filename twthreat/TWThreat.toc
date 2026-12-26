@@ -2,6 +2,6 @@
 ## Title: |cffabd473TW Threatmeter|r (Forever)
 ## Notes: Turtle WoW's own threat meter for the OctoWoW Forever client. Needs a party or raid and an elite or boss target.
 ## Author: Xerron/Er (original), OctoWoW port
-## Version: 1.3.0-forever2
+## Version: 1.3.0-forever3
 ## SavedVariablesPerCharacter: TWThreatDB
 TWThreat.lua
