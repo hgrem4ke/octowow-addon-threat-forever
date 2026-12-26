@@ -1,5 +1,5 @@
 <!-- export-addons-octowow -->
-# Forever Threat — OctoWoW Forever (private backup)
+# Forever Threat — OctoWoW Forever
 
 Unmodified copy of **Forever Threat 1.24** as installed on my OctoWoW Forever client (interface 16001).
 
